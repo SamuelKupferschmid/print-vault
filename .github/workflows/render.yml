@@ -1,0 +1,28 @@
+name: Render OpenSCAD
+
+on:
+  push:
+    paths:
+      - '**/*.scad'
+  pull_request:
+    paths:
+      - '**/*.scad'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install OpenSCAD
+        run: sudo apt-get update && sudo apt-get install -y openscad
+
+      - name: Run Render Script
+        run: bash scripts/render.sh
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: renders
+          path: '**/*.png'
